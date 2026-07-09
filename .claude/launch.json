@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "galaxy-atelier",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "C:\\Users\\Reisf\\Desktop\\galaxy-atelier",
+      "port": 5173
+    }
+  ]
+}

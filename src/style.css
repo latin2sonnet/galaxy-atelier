@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-sans: "Outfit Variable", "Segoe UI", sans-serif;
+
+  --color-canvas: #0a0a0c;
+  --color-canvas-2: #0e0e12;
+  --color-ivory: #ece9e2;
+  --color-mist: #9b9891;
+  --color-gold: #c9a96a;
+  --color-gold-bright: #e3c992;
+
+  /* z-index scale: content < nav < grain */
+  --z-index-nav: 40;
+  --z-index-grain: 60;
+}
+
+/* ---------- Base ---------- */
+
+/* Lenis owns scroll smoothing; CSS smooth scrolling would fight it. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-gold) 30%, transparent);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Atmosphere ---------- */
+
+.grain {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Navigation ---------- */
+
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover {
+  color: var(--color-ivory);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.menu-bar {
+  display: block;
+  height: 1px;
+  width: 22px;
+  background: var(--color-ivory);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+}
+
+#menu-toggle[aria-expanded="true"] .menu-bar:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+#menu-toggle[aria-expanded="true"] .menu-bar:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* ---------- Type components ---------- */
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 350;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4.8vw, 4rem);
+  line-height: 1.06;
+  color: var(--color-ivory);
+  text-wrap: balance;
+}
+
+/* ---------- Buttons (sharp-corner system, gold accent) ---------- */
+
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding-inline: 34px;
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.15s ease;
+}
+
+.btn-primary:active,
+.btn-ghost:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--color-gold);
+  color: var(--color-canvas);
+  border: 1px solid var(--color-gold);
+}
+
+.btn-primary:hover {
+  background: var(--color-gold-bright);
+  border-color: var(--color-gold-bright);
+}
+
+.btn-ghost {
+  border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
+  color: var(--color-ivory);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-bright);
+}
+
+/* ---------- Hero orbit ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-spin {
+    animation: orbit-rotate 46s linear infinite;
+  }
+
+  .orbit-spin-slow {
+    animation: orbit-rotate 90s linear infinite reverse;
+  }
+}
+
+@keyframes orbit-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Character panels ---------- */
+
+.icon-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.5rem 1.25rem;
+  border-top: 1px solid color-mix(in srgb, white 8%, transparent);
+}
+
+@media (min-width: 768px) {
+  .icon-panel {
+    flex: 0 0 min(44vw, 620px);
+    padding: 0 5vw;
+    border-top: 0;
+    border-left: 1px solid color-mix(in srgb, white 8%, transparent);
+  }
+}
+
+.icon-role {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-gold);
+}
+
+.icon-name {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+  line-height: 1.02;
+  color: var(--color-ivory);
+}
+
+.icon-body {
+  margin-top: 1.6rem;
+  max-width: 34ch;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-mist);
+}
+
+/* ---------- Planet plates ---------- */
+
+.planet-frame {
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--color-gold) 25%, transparent);
+  padding: 12%;
+  background:
+    radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--color-gold) 6%, transparent), transparent 55%),
+    var(--color-canvas-2);
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.planet-card:hover .planet-frame {
+  border-color: color-mix(in srgb, var(--color-gold) 60%, transparent);
+}
+
+.planet-name {
+  margin-top: 1.6rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.9rem;
+  color: var(--color-ivory);
+}
+
+.planet-body {
+  margin-top: 0.7rem;
+  max-width: 36ch;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-mist);
+}
+
+/* ---------- Lightsaber triptych ---------- */
+
+.blade-line-wrap {
+  height: 220px;
+  width: 2px;
+  overflow: hidden;
+}
+
+.blade-line {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+/* Blade hues are the content itself (a saber's color carries its meaning),
+   kept dim and desaturated so gold remains the page accent. */
+.blade-blue {
+  background: linear-gradient(to bottom, #7da7c9, color-mix(in srgb, #7da7c9 20%, transparent));
+  box-shadow: 0 0 18px 1px color-mix(in srgb, #7da7c9 35%, transparent);
+}
+
+.blade-red {
+  background: linear-gradient(to bottom, #c47a72, color-mix(in srgb, #c47a72 20%, transparent));
+  box-shadow: 0 0 18px 1px color-mix(in srgb, #c47a72 35%, transparent);
+}
+
+.blade-green {
+  background: linear-gradient(to bottom, #8fb996, color-mix(in srgb, #8fb996 20%, transparent));
+  box-shadow: 0 0 18px 1px color-mix(in srgb, #8fb996 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blade-line {
+    transform: scaleY(1);
+  }
+}
+
+.blade-name {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.7rem;
+  color: var(--color-ivory);
+}
+
+.blade-body {
+  margin-top: 0.8rem;
+  max-width: 34ch;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-mist);
+}
+
+/* ---------- Timeline ---------- */
+
+.era-kicker {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-gold);
+}
+
+.era-title {
+  margin-top: 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1.08;
+  color: var(--color-ivory);
+}
+
+.era-body {
+  margin-top: 1rem;
+  max-width: 48ch;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--color-mist);
+}
+
+/* ---------- Gallery plates ---------- */
+
+.plate-frame {
+  aspect-ratio: 4 / 3;
+  border: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent);
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.plate:hover .plate-frame {
+  border-color: color-mix(in srgb, var(--color-gold) 55%, transparent);
+  transform: translateY(-4px);
+}
+
+.plate-caption {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-ivory);
+}
+
+.plate-a {
+  background:
+    radial-gradient(ellipse at 30% 80%, color-mix(in srgb, var(--color-gold) 14%, transparent), transparent 60%),
+    linear-gradient(160deg, #101018, #0a0a0c);
+}
+
+.plate-b {
+  background:
+    radial-gradient(ellipse at 75% 25%, color-mix(in srgb, var(--color-ivory) 8%, transparent), transparent 55%),
+    linear-gradient(200deg, #0e1016, #0a0a0c);
+}
+
+.plate-c {
+  background:
+    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #c47a72 12%, transparent), transparent 60%),
+    linear-gradient(180deg, #100d10, #0a0a0c);
+}
+
+.plate-d {
+  background:
+    radial-gradient(ellipse at 20% 30%, color-mix(in srgb, var(--color-gold) 12%, transparent), transparent 55%),
+    radial-gradient(ellipse at 85% 85%, color-mix(in srgb, var(--color-gold) 7%, transparent), transparent 50%),
+    linear-gradient(140deg, #12100c, #0a0a0c);
+}
+
+.plate-e {
+  background:
+    radial-gradient(1.5px 1.5px at 20% 30%, color-mix(in srgb, var(--color-ivory) 60%, transparent), transparent 100%),
+    radial-gradient(1px 1px at 60% 20%, color-mix(in srgb, var(--color-ivory) 45%, transparent), transparent 100%),
+    radial-gradient(1.5px 1.5px at 80% 60%, color-mix(in srgb, var(--color-ivory) 55%, transparent), transparent 100%),
+    radial-gradient(1px 1px at 40% 75%, color-mix(in srgb, var(--color-ivory) 40%, transparent), transparent 100%),
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, #7da7c9 8%, transparent), transparent 65%),
+    linear-gradient(220deg, #0c0e14, #0a0a0c);
+}
+
+/* ---------- Reveal defaults (GSAP takes over when motion is allowed) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  [data-hero] {
+    opacity: 0;
+  }
+
+  [data-hero="line"] {
+    transform: translateY(110%);
+  }
+}
