@@ -159,14 +159,12 @@ html.lenis body {
 
 /* ---------- Hero orbit ---------- */
 
-@media (prefers-reduced-motion: no-preference) {
-  .orbit-spin {
-    animation: orbit-rotate 46s linear infinite;
-  }
+.orbit-spin {
+  animation: orbit-rotate 46s linear infinite;
+}
 
-  .orbit-spin-slow {
-    animation: orbit-rotate 90s linear infinite reverse;
-  }
+.orbit-spin-slow {
+  animation: orbit-rotate 90s linear infinite reverse;
 }
 
 @keyframes orbit-rotate {
@@ -264,7 +262,6 @@ html.lenis body {
   height: 100%;
   width: 100%;
   transform-origin: top;
-  transform: scaleY(0);
 }
 
 /* Blade hues are the content itself (a saber's color carries its meaning),
@@ -282,12 +279,6 @@ html.lenis body {
 .blade-green {
   background: linear-gradient(to bottom, #8fb996, color-mix(in srgb, #8fb996 20%, transparent));
   box-shadow: 0 0 18px 1px color-mix(in srgb, #8fb996 35%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blade-line {
-    transform: scaleY(1);
-  }
 }
 
 .blade-name {
@@ -389,19 +380,3 @@ html.lenis body {
     linear-gradient(220deg, #0c0e14, #0a0a0c);
 }
 
-/* ---------- Reveal defaults (GSAP takes over when motion is allowed) ---------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-
-  [data-hero] {
-    opacity: 0;
-  }
-
-  [data-hero="line"] {
-    transform: translateY(110%);
-  }
-}

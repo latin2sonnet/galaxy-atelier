@@ -5,10 +5,12 @@ hairlines, Cormorant Garamond display type, and cinematic GSAP scroll choreograp
 
 ## Stack
 
-- [Vite](https://vitejs.dev) + TypeScript
-- [Tailwind CSS v4](https://tailwindcss.com) (via `@tailwindcss/vite`)
+- [React 19](https://react.dev) + TypeScript on [Vite](https://vitejs.dev)
+- [Motion](https://motion.dev) (`motion/react`) for entrances, reveals, and
+  spring hover physics
 - [GSAP + ScrollTrigger](https://gsap.com) for the pinned horizontal character
-  gallery, saber ignitions, and timeline scrub
+  gallery and the timeline scrub
+- [Tailwind CSS v4](https://tailwindcss.com) (via `@tailwindcss/vite`)
 - [Lenis](https://lenis.darkroom.engineering) smooth scrolling
 - Self-hosted fonts via Fontsource (Cormorant Garamond + Outfit Variable)
 
@@ -30,10 +32,11 @@ npm run build   # type-checks then outputs to dist/
 Vercel auto-detects Vite: import the repo, accept the defaults
 (build command `npm run build`, output directory `dist`), and deploy.
 
-## Accessibility
+## Motion policy
 
-All scroll cinematics honor `prefers-reduced-motion`: with animations disabled
-at the OS level the site serves a fully static, identical-content page.
+The cinematic layer (entrances, pinned gallery, saber ignitions, timeline
+scrub) runs regardless of the OS `prefers-reduced-motion` flag, by explicit
+product decision. All motion is transform/opacity only.
 
 ## Disclaimer
 
