@@ -31,7 +31,7 @@ export default function Sabers() {
             An elegant weapon, for a more civilized age
           </h2>
         </Reveal>
-        <div className="mt-20 grid grid-cols-1 gap-16 md:grid-cols-3 md:gap-12">
+        <div className="mt-14 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-3">
           {BLADES.map((blade, i) => (
             <article key={blade.hue} className="blade-col">
               <div className="blade-line-wrap">

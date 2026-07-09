@@ -75,6 +75,21 @@ export default function IconsGallery() {
       });
     });
 
+    // Below 768px the gallery stacks vertically; each portrait's text rises
+    // into place as it scrolls into view, matching the desktop pan reveals.
+    mm.add("(max-width: 767px)", () => {
+      gsap.utils.toArray<HTMLElement>(".icon-panel").forEach((panel) => {
+        gsap.from(panel.children, {
+          opacity: 0,
+          y: 28,
+          stagger: 0.08,
+          duration: 0.7,
+          ease: "power3.out",
+          scrollTrigger: { trigger: panel, start: "top 80%", once: true },
+        });
+      });
+    });
+
     return () => mm.revert();
   }, []);
 
